@@ -93,7 +93,7 @@ Each release comes as four jars, one for each range of Minecraft versions. Downl
 | 26.1, 26.1.1, 26.1.2, 26.2 | `eymistakens-hud-<version>+26.1-26.2.jar` | 25 | 0.140.3 or newer |
 | 1.21.9, 1.21.10, 1.21.11 | `eymistakens-hud-<version>+1.21.9-1.21.11.jar` | 21 | 0.133.9 or newer |
 
-Every jar needs Fabric Loader 0.19.5 or newer. Mod Menu is optional and adds a button for the settings screen.
+Every jar needs Fabric Loader 0.19.5 or newer, and the 26.4 jar 0.20.0 or newer, which its Fabric API needs. Mod Menu is optional and adds a button for the settings screen.
 
 1. Install [Fabric Loader](https://fabricmc.net/use/) for your Minecraft version.
 2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and the matching Eymistaken's HUD jar in `.minecraft/mods/`.
