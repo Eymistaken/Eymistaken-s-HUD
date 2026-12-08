@@ -3,6 +3,7 @@ package com.eymistaken.simplecps.gui;
 import com.eymistaken.simplecps.SimpleCPSConfig;
 import com.eymistaken.simplecps.compat.Keys;
 import com.eymistaken.simplecps.compat.Screens;
+import com.eymistaken.simplecps.compat.Textures;
 import com.eymistaken.simplecps.gui.settings.HudSettingsScreen;
 import com.eymistaken.simplecps.gui.settings.ScaledDesignScreen;
 import com.eymistaken.simplecps.gui.settings.SettingsTheme;
@@ -33,7 +34,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -548,8 +548,7 @@ public class KeystrokesDesignerScreen extends ScaledDesignScreen {
         tile.setPixel(1, 1, g.checker);
         id = Identifier.fromNamespaceAndPath("simplecps",
             "designer/checker_" + g.name().toLowerCase(Locale.ROOT));
-        Identifier name = id;
-        this.minecraft.getTextureManager().register(id, new DynamicTexture(() -> "simplecps " + name, tile));
+        Textures.register(id, tile);
         checkerTiles.put(g, id);
         return id;
     }
@@ -4461,7 +4460,7 @@ public class KeystrokesDesignerScreen extends ScaledDesignScreen {
             savedOnLeave = true;
         }
         if (this.minecraft != null) {
-            for (Identifier id : checkerTiles.values()) this.minecraft.getTextureManager().release(id);
+            for (Identifier id : checkerTiles.values()) Textures.release(id);
         }
         checkerTiles.clear();
         super.removed();

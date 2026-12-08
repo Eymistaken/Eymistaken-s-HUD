@@ -1,7 +1,11 @@
 package com.eymistaken.simplecps.compat;
 
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.resources.Identifier;
 //? if >=26.1 <26.3 {
 /*import net.minecraft.client.Options;
 import net.minecraft.client.gui.Gui;
@@ -77,6 +81,27 @@ public final class Screens {
         Minecraft.getInstance().gui.hud.toggle();
         //?} else
         //Minecraft.getInstance().options.hideGui = hidden;
+    }
+
+    /** Something drawn on the HUD every frame, given that frame's partial tick. */
+    @FunctionalInterface
+    public interface HudLayer {
+        void draw(GuiGraphicsExtractor graphics, float tickDelta);
+    }
+
+    /**
+     * Draws {@code layer} on the HUD every frame, just before vanilla's chat. Fabric API's HUD
+     * element was handed the frame's {@code DeltaTracker} as a second argument until 26.4,
+     * which carries it on the graphics object instead.
+     */
+    public static void attachHudBeforeChat(Identifier id, HudLayer layer) {
+        //? if >=26.4 {
+        /*HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, id,
+            graphics -> layer.draw(graphics, graphics.deltaTracker().getGameTimeDeltaPartialTick(false)));
+        *///?} else {
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, id,
+            (graphics, tickCounter) -> layer.draw(graphics, tickCounter.getGameTimeDeltaPartialTick(false)));
+        //?}
     }
 
     //? if >=26.1 <26.3 {

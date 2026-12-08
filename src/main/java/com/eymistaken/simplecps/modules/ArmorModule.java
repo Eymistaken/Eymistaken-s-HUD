@@ -458,52 +458,17 @@ public class ArmorModule extends HudModule {
         
         if (!hasLeft && !hasRight) {
             // Isolated Slot
-            context.blitSprite(
-                net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
-                SLOT_TEXTURE,
-                182, 22,
-                0, 0,
-                slotX - 2, slotY - 2,
-                21, 22
-            );
-            context.blitSprite(
-                net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
-                SLOT_TEXTURE,
-                182, 22,
-                181, 0,
-                slotX + 19, slotY - 2,
-                1, 22
-            );
+            Draw.spriteRegion(context, SLOT_TEXTURE, 182, 22, 0, 0, slotX - 2, slotY - 2, 21, 22);
+            Draw.spriteRegion(context, SLOT_TEXTURE, 182, 22, 181, 0, slotX + 19, slotY - 2, 1, 22);
         } else if (!hasLeft && hasRight) {
             // Leftmost Slot of a horizontal row
-            context.blitSprite(
-                net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
-                SLOT_TEXTURE,
-                182, 22,
-                0, 0,
-                slotX - 2, slotY - 2,
-                20, 22
-            );
+            Draw.spriteRegion(context, SLOT_TEXTURE, 182, 22, 0, 0, slotX - 2, slotY - 2, 20, 22);
         } else if (hasLeft && hasRight) {
             // Middle Slot of a horizontal row
-            context.blitSprite(
-                net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
-                SLOT_TEXTURE,
-                182, 22,
-                20, 0,
-                slotX - 2, slotY - 2,
-                20, 22
-            );
+            Draw.spriteRegion(context, SLOT_TEXTURE, 182, 22, 20, 0, slotX - 2, slotY - 2, 20, 22);
         } else {
             // Rightmost Slot of a horizontal row
-            context.blitSprite(
-                net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
-                SLOT_TEXTURE,
-                182, 22,
-                160, 0,
-                slotX - 2, slotY - 2,
-                22, 22
-            );
+            Draw.spriteRegion(context, SLOT_TEXTURE, 182, 22, 160, 0, slotX - 2, slotY - 2, 22, 22);
         }
     }
 

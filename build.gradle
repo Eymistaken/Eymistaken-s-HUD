@@ -62,6 +62,21 @@ stonecutter {
         replace '\\bsuper\\.render(?=\\(\\w+, \\w+, \\w+, \\w+\\))', 'super.extractRenderState',
             '\\bsuper\\.extractRenderState(?=\\(\\w+, \\w+, \\w+, \\w+\\))', 'super.render'
     }
+    // 26.4 hands a screen only the graphics object, which now carries the mouse position and
+    // the partial tick. The same four-parameter overrides become one-parameter ones that read
+    // the other three into locals of the same names on the same line, so the body is
+    // untouched; the super call keeps the other three in a comment, which is what lets the
+    // change be undone when switching back.
+    replacements.regex(current.parsed.matches('>=26.4')) {
+        replace '\\bextractRenderState\\(GuiGraphicsExtractor (\\w+), int (\\w+), int (\\w+), float (\\w+)\\) \\{',
+            'extractRenderState(GuiGraphicsExtractor $1) { int $2 = $1.mouseX(), $3 = $1.mouseY(); float $4 = $1.partialTicks();',
+            '\\bextractRenderState\\(GuiGraphicsExtractor (\\w+)\\) \\{ int (\\w+) = \\w+\\.mouseX\\(\\), (\\w+) = \\w+\\.mouseY\\(\\); float (\\w+) = \\w+\\.partialTicks\\(\\);',
+            'extractRenderState(GuiGraphicsExtractor $1, int $2, int $3, float $4) {'
+        replace '\\bsuper\\.extractRenderState\\((\\w+), (\\w+), (\\w+), (\\w+)\\);',
+            'super.extractRenderState($1 /*, $2, $3, $4*/);',
+            '\\bsuper\\.extractRenderState\\((\\w+) /\\*, (\\w+), (\\w+), (\\w+)\\*/\\);',
+            'super.extractRenderState($1, $2, $3, $4);'
+    }
 }
 
 // Mixins only some nodes have, appended to the shared list in simplecps.mixins.json.
@@ -127,7 +142,7 @@ tasks.register('collectJars', Copy) {
 // Add-ons get the mod through JitPack as com.github.Eymistaken:Eymistaken-s-HUD. JitPack hands
 // that line to the build's one module, and when a build publishes several modules it turns
 // the line into an aggregate of all of them, which would put every jar on an add-on's
-// classpath. Three nodes publishing the same coordinates is no better: the last one written
+// classpath. Several nodes publishing the same coordinates is no better: the last one written
 // wins. So the 26.3 node alone publishes, under the coordinates the build had before it had
 // nodes, and carries the other nodes' jars beside its own, each under a classifier named
 // after its jar_label (com.github.Eymistaken:Eymistaken-s-HUD:<version>:1.21.9-1.21.11@jar).

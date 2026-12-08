@@ -6,8 +6,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
@@ -72,11 +70,7 @@ public class SimpleCPSClient implements ClientModInitializer {
             Identifier.fromNamespaceAndPath("simplecps", "ghost_icons"),
             (ResourceManagerReloadListener) resources -> com.eymistaken.simplecps.util.GhostIcons.invalidate());
 
-        HudElementRegistry.attachElementBefore(
-            VanillaHudElements.CHAT,
-            HUD_LAYER_ID,
-            (graphics, tickCounter) -> onHudRender(graphics, tickCounter.getGameTimeDeltaPartialTick(false))
-        );
+        Screens.attachHudBeforeChat(HUD_LAYER_ID, SimpleCPSClient::onHudRender);
     }
 
     public static void onClientTick(Minecraft client) {

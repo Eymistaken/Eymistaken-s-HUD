@@ -1,5 +1,6 @@
 package com.eymistaken.simplecps.util;
 
+import com.eymistaken.simplecps.compat.Textures;
 import com.mojang.blaze3d.platform.NativeImage;
 import java.io.InputStream;
 import java.util.HashMap;
@@ -7,7 +8,6 @@ import java.util.Map;
 import java.util.Optional;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import org.slf4j.Logger;
@@ -49,9 +49,8 @@ public final class GhostIcons {
 
     /** Releases every built icon. Registered as a client resource reload listener. */
     public static void invalidate() {
-        Minecraft client = Minecraft.getInstance();
         for (Identifier icon : BUILT.values()) {
-            if (icon != null) client.getTextureManager().release(icon);
+            if (icon != null) Textures.release(icon);
         }
         BUILT.clear();
         FRAME_V.clear();
@@ -72,8 +71,7 @@ public final class GhostIcons {
                 FRAME_V.put(source, h > w ? (float) w / h : 1f);
                 icon = Identifier.fromNamespaceAndPath("simplecps",
                     "ghost/" + source.getPath().replace(".png", ""));
-                Identifier name = icon;
-                client.getTextureManager().register(icon, new DynamicTexture(() -> "simplecps " + name, image));
+                Textures.register(icon, image);
             } catch (Exception e) {
                 LOGGER.warn("Could not build the armor HUD ghost icon from {}", source, e);
                 icon = null;

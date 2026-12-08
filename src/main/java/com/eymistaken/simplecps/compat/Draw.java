@@ -3,6 +3,7 @@ package com.eymistaken.simplecps.compat;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -57,5 +58,20 @@ public final class Draw {
         ctx.itemDecorations(font, stack, x, y);
         //?} else
         //ctx.renderItemDecorations(font, stack, x, y);
+    }
+
+    /**
+     * A {@code w} by {@code h} region of a GUI sprite that is {@code spriteW} by
+     * {@code spriteH}, starting at {@code u, v}, drawn at {@code x, y} -- the way vanilla
+     * cuts the hotbar into slots. 26.4 moved the GUI pipelines from
+     * {@code RenderPipelines.GUI_TEXTURED} to {@code GuiPipeline.TEXTURED}; the call is
+     * otherwise the same.
+     */
+    public static void spriteRegion(GuiGraphicsExtractor ctx, Identifier sprite, int spriteW, int spriteH,
+                                    int u, int v, int x, int y, int w, int h) {
+        //? if >=26.4 {
+        /*ctx.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, sprite, spriteW, spriteH, u, v, x, y, w, h);
+        *///?} else
+        ctx.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, sprite, spriteW, spriteH, u, v, x, y, w, h);
     }
 }
