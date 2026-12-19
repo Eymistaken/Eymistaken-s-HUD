@@ -88,12 +88,12 @@ Each release comes as four jars, one for each range of Minecraft versions. Downl
 
 | Minecraft | Jar | Java | Fabric API |
 |---|---|---|---|
-| 26.4 | `eymistakens-hud-<version>+26.4.jar` | 25 | 0.169.2+26.4 or newer |
+| 26.4, 26.4.1 | `eymistakens-hud-<version>+26.4-26.4.1.jar` | 25 | 0.169.2+26.4 or newer |
 | 26.3 | `eymistakens-hud-<version>+26.3.jar` | 25 | 0.160.6+26.3 or newer |
 | 26.1, 26.1.1, 26.1.2, 26.2 | `eymistakens-hud-<version>+26.1-26.2.jar` | 25 | 0.140.3 or newer |
 | 1.21.9, 1.21.10, 1.21.11 | `eymistakens-hud-<version>+1.21.9-1.21.11.jar` | 21 | 0.133.9 or newer |
 
-Every jar needs Fabric Loader 0.19.5 or newer, and the 26.4 jar 0.20.0 or newer, which its Fabric API needs. Mod Menu is optional and adds a button for the settings screen.
+Every jar needs Fabric Loader 0.19.5 or newer, and the 26.4 to 26.4.1 jar 0.20.0 or newer, which its Fabric API needs. Mod Menu is optional and adds a button for the settings screen.
 
 1. Install [Fabric Loader](https://fabricmc.net/use/) for your Minecraft version.
 2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and the matching Eymistaken's HUD jar in `.minecraft/mods/`.
@@ -135,23 +135,26 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.Eymistaken:Eymistaken-s-HUD:1.2.7'
+    implementation 'com.github.Eymistaken:Eymistaken-s-HUD:1.2.8'
 }
 ```
 
 That line is the 26.3 jar. Minecraft 26.x runs unobfuscated and Loom no longer remaps mod dependencies, so this is a plain `implementation` rather than `modImplementation`. Use a release version without the leading `v`, or `main-SNAPSHOT` to track the main branch.
 
-From 1.2.6 on, the other jars are published beside it, each under a classifier named after its range (the 26.4 one from 1.2.7 on). The `@jar` keeps the 26.3 jar's dependencies out of your build:
+From 1.2.6 on, the other jars are published beside it, each under a classifier named after its range (the 26.4 one from 1.2.7 on, named `26.4-26.4.1` from 1.2.8 on). The `@jar` keeps the 26.3 jar's dependencies out of your build:
 
 ```gradle
-// Minecraft 26.4
-implementation 'com.github.Eymistaken:Eymistaken-s-HUD:1.2.7:26.4@jar'
+// Minecraft 26.4 to 26.4.1
+implementation 'com.github.Eymistaken:Eymistaken-s-HUD:1.2.8:26.4-26.4.1@jar'
+
+// Minecraft 26.3: the main line above, no classifier
+implementation 'com.github.Eymistaken:Eymistaken-s-HUD:1.2.8'
 
 // Minecraft 26.1 to 26.2
-implementation 'com.github.Eymistaken:Eymistaken-s-HUD:1.2.7:26.1-26.2@jar'
+implementation 'com.github.Eymistaken:Eymistaken-s-HUD:1.2.8:26.1-26.2@jar'
 
 // Minecraft 1.21.9 to 1.21.11, which is obfuscated, so Loom remaps the jar
-modImplementation 'com.github.Eymistaken:Eymistaken-s-HUD:1.2.7:1.21.9-1.21.11@jar'
+modImplementation 'com.github.Eymistaken:Eymistaken-s-HUD:1.2.8:1.21.9-1.21.11@jar'
 ```
 
 On 1.21.x the drawing class is called `GuiGraphics`, so the examples below take a `GuiGraphics` there instead of a `GuiGraphicsExtractor`.

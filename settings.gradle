@@ -28,7 +28,7 @@ stonecutter {
     centralScript = 'build.gradle'
 
     create(getRootProject()) {
-        // 26.4 and 26.3 each run on their own version only: 26.4 changed the screen, GUI
+        // 26.4 runs on 26.4 and 26.4.1, 26.3 on its own version only: 26.4 changed the screen, GUI
         // pipeline and texture calls, which compat and build.gradle's replacements cover.
         // 26.2 runs on 26.1 to 26.2: the jar is built against the newest of them, and
         // compat.Screens finds the three calls 26.1 keeps elsewhere at run time.
